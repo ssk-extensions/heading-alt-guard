@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>plg_system_headingaltguard</name>
+	<author>SSK-Extensions (Schule für mittelalterlichen Schwertschaukampf UG)</author>
+	<authorUrl>https://ssk-extensions.de</authorUrl>
+	<creationDate>2026-12-02</creationDate>
+	<copyright>(C) 2026 SSK-Extensions (Schule für mittelalterlichen Schwertschaukampf UG)</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<version>1.0.0</version>
+	<description>PLG_SYSTEM_HEADINGALTGUARD_XML_DESCRIPTION</description>
+	<namespace path="src">SskExtensions\Plugin\System\Headingaltguard</namespace>
+	<files>
+		<folder plugin="headingaltguard">services</folder>
+		<folder>language</folder>
+		<folder>sql</folder>
+		<folder>src</folder>
+	</files>
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+			<file driver="postgresql" charset="utf8">sql/install.postgresql.utf8.sql</file>
+		</sql>
+	</install>
+	<uninstall>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+			<file driver="postgresql" charset="utf8">sql/uninstall.postgresql.utf8.sql</file>
+		</sql>
+	</uninstall>
+	<update>
+		<schemas>
+			<schemapath type="mysql">sql/updates/mysql</schemapath>
+			<schemapath type="postgresql">sql/updates/postgresql</schemapath>
+		</schemas>
+	</update>
+	<languages>
+		<language tag="en-GB">language/en-GB/plg_system_headingaltguard.ini</language>
+		<language tag="en-GB">language/en-GB/plg_system_headingaltguard.sys.ini</language>
+		<language tag="de-DE">language/de-DE/plg_system_headingaltguard.ini</language>
+		<language tag="de-DE">language/de-DE/plg_system_headingaltguard.sys.ini</language>
+	</languages>
+	<config>
+		<fields name="params">
+			<fieldset name="basic" label="PLG_SYSTEM_HEADINGALTGUARD_TAB_HEADINGS" addfieldprefix="SskExtensions\Plugin\System\Headingaltguard\Field">
+				<field name="ssk_schild" type="Schild" />
+				<field name="intro" type="note" class="alert alert-info"
+					label="PLG_SYSTEM_HEADINGALTGUARD_INTRO_LABEL" description="PLG_SYSTEM_HEADINGALTGUARD_INTRO_DESC" />
+				<field name="h1_enabled" type="radio" layout="joomla.form.field.radio.switcher" default="1"
+					label="PLG_SYSTEM_HEADINGALTGUARD_H1_ENABLED_LABEL" description="PLG_SYSTEM_HEADINGALTGUARD_H1_ENABLED_DESC">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="h1_keep_look" type="radio" layout="joomla.form.field.radio.switcher" default="1" showon="h1_enabled:1"
+					label="PLG_SYSTEM_HEADINGALTGUARD_H1_KEEP_LABEL" description="PLG_SYSTEM_HEADINGALTGUARD_H1_KEEP_DESC">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+			<fieldset name="alt" label="PLG_SYSTEM_HEADINGALTGUARD_TAB_ALT">
+				<field name="alt_enabled" type="radio" layout="joomla.form.field.radio.switcher" default="1"
+					label="PLG_SYSTEM_HEADINGALTGUARD_ALT_ENABLED_LABEL" description="PLG_SYSTEM_HEADINGALTGUARD_ALT_ENABLED_DESC">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="alt_sources" type="list" default="title,file,page" showon="alt_enabled:1"
+					label="PLG_SYSTEM_HEADINGALTGUARD_ALT_SOURCES_LABEL" description="PLG_SYSTEM_HEADINGALTGUARD_ALT_SOURCES_DESC">
+					<option value="title,file,page">PLG_SYSTEM_HEADINGALTGUARD_SOURCES_TFP</option>
+					<option value="title,page">PLG_SYSTEM_HEADINGALTGUARD_SOURCES_TP</option>
+					<option value="file,page">PLG_SYSTEM_HEADINGALTGUARD_SOURCES_FP</option>
+					<option value="page">PLG_SYSTEM_HEADINGALTGUARD_SOURCES_P</option>
+				</field>
+				<field name="alt_prefix" type="text" default="" size="30" showon="alt_enabled:1"
+					label="PLG_SYSTEM_HEADINGALTGUARD_ALT_PREFIX_LABEL" description="PLG_SYSTEM_HEADINGALTGUARD_ALT_PREFIX_DESC" />
+				<field name="alt_empty" type="radio" layout="joomla.form.field.radio.switcher" default="0" showon="alt_enabled:1"
+					label="PLG_SYSTEM_HEADINGALTGUARD_ALT_EMPTY_LABEL" description="PLG_SYSTEM_HEADINGALTGUARD_ALT_EMPTY_DESC">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="alt_scope" type="list" default="body" showon="alt_enabled:1"
+					label="PLG_SYSTEM_HEADINGALTGUARD_ALT_SCOPE_LABEL" description="PLG_SYSTEM_HEADINGALTGUARD_ALT_SCOPE_DESC">
+					<option value="body">PLG_SYSTEM_HEADINGALTGUARD_SCOPE_BODY</option>
+					<option value="main">PLG_SYSTEM_HEADINGALTGUARD_SCOPE_MAIN</option>
+					<option value="component">PLG_SYSTEM_HEADINGALTGUARD_SCOPE_COMPONENT</option>
+				</field>
+				<field name="alt_max" type="number" default="125" min="40" max="250" showon="alt_enabled:1"
+					label="PLG_SYSTEM_HEADINGALTGUARD_ALT_MAX_LABEL" description="PLG_SYSTEM_HEADINGALTGUARD_ALT_MAX_DESC" />
+			</fieldset>
+			<fieldset name="report" label="PLG_SYSTEM_HEADINGALTGUARD_TAB_REPORT" addfieldprefix="SskExtensions\Plugin\System\Headingaltguard\Field">
+				<field name="report" type="radio" layout="joomla.form.field.radio.switcher" default="1"
+					label="PLG_SYSTEM_HEADINGALTGUARD_REPORT_LABEL" description="PLG_SYSTEM_HEADINGALTGUARD_REPORT_DESC">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="report_list" type="Report" />
+			</fieldset>
+		</fields>
+	</config>
+</extension>

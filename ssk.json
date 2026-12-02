@@ -1,0 +1,5 @@
+{
+    "name": "Heading & Alt Guard",
+    "slug": "heading-alt-guard",
+    "summary": "Keeps exactly one H1 per page and adds missing image alt texts, with a report in the backend."
+}
